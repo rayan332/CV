@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tshirt</title>
+    <link type="text/css" rel="stylesheet" href="styles.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script src="viewer-utils.js"></script>
+    <script type="application/javascript" src="composeApp.js"></script>
+
+</head>
+<body>
+
+<script>
+    function downloadPdf(url) {
+        fetch(url)
+            .then(response => response.blob())
+            .then(blob => {
+                const link = document.createElement("a");
+                const objectUrl = URL.createObjectURL(blob);
+                link.href = objectUrl;
+                link.download = url.split('/').pop() || "fichier.pdf";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(objectUrl);
+            })
+            .catch(console.error);
+    }
+</script>
+
+
+
+
+
+</body>
+</html>
+
+
